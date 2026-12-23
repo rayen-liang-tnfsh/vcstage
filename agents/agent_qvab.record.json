@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "space_id": 3,
+  "agent_id": 438,
+  "platform_name": "agent_qvab_3xvs1wra",
+  "app_id": 86,
+  "sent": {
+    "name": ":)",
+    "purpose": ":)",
+    "personality": ":)",
+    "tools": "我的工具"
+  },
+  "platform": {
+    "description": ":)：:)",
+    "instruction": ":)"
+  },
+  "mcp_id": null,
+  "tool_names": [],
+  "made_mcp_entry": false,
+  "tools_waiting": true
+}
