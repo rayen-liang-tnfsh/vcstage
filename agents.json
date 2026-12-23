@@ -1,14 +1,14 @@
 {
-  "space_id": 3,
-  "default": "",
+  "space_id": 9,
+  "default": ":)",
   "agents": [
     {
       "name": ":)",
       "purpose": ":)",
-      "app_id": 86,
-      "app_name": "agent_qvab_3xvs1wra",
-      "agent_id": 438,
-      "agent_name": "agent_qvab_3xvs1wra"
+      "app_id": 87,
+      "app_name": "agent_qvab_8k8s2m2o",
+      "agent_id": 439,
+      "agent_name": "agent_qvab_8k8s2m2o"
     }
   ]
 }

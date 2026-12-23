@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "space_id": 3,
-  "agent_id": 438,
-  "platform_name": "agent_qvab_3xvs1wra",
-  "app_id": 86,
+  "space_id": 9,
+  "agent_id": 439,
+  "platform_name": "agent_qvab_8k8s2m2o",
+  "app_id": 87,
   "sent": {
     "name": ":)",
     "purpose": ":)",
@@ -14,8 +14,11 @@
     "description": ":)：:)",
     "instruction": ":)"
   },
-  "mcp_id": null,
-  "tool_names": [],
-  "made_mcp_entry": false,
-  "tools_waiting": true
+  "mcp_id": 17,
+  "tool_names": [
+    "list_my_tools",
+    "use_my_tool"
+  ],
+  "made_mcp_entry": true,
+  "tools_waiting": false
 }

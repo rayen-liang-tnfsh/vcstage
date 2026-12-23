@@ -3,17 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>我的舞台</title>
+<title>財固大戰峻樹 第 3 組</title>
 <style>
   /* 顏色都在這裡。主色是 logo 的綠色。 */
   :root{
     --bg:#f7f7f6; --card:#ffffff; --line:#e5e5e3; --ink:#21201d; --ink2:#6f6e69; --ink3:#a3a29d;
     --green:#047857; --green-bright:#10b981; --green-soft:#e3f5ec; --bad:#b3261e;
   }
-  @media (prefers-color-scheme:dark){:root{
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
     --bg:#1a1a1d; --card:#232327; --line:#333338; --ink:#ececea; --ink2:#a1a1a8; --ink3:#66666e;
     --green:#34d399; --green-bright:#10b981; --green-soft:#0f2a22; --bad:#f08b82;
   }}
+  :root[data-theme="dark"]{
+    --bg:#1a1a1d; --card:#232327; --line:#333338; --ink:#ececea; --ink2:#a1a1a8; --ink3:#66666e;
+    --green:#34d399; --green-bright:#10b981; --green-soft:#0f2a22; --bad:#f08b82;
+  }
   *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft JhengHei',sans-serif;
        color:var(--ink);background:var(--bg)}
@@ -68,12 +72,21 @@
   .src{font-size:12px;color:var(--ink3);margin-top:16px;text-align:center}
   code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--green-soft);color:var(--green);
        padding:1px 5px;border-radius:5px}
+
+  /* 深色模式切換按鈕 */
+  .theme-toggle{position:fixed;top:16px;right:16px;font:inherit;font-size:13px;font-weight:600;
+                color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:99px;
+                padding:7px 14px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .theme-toggle:hover{color:var(--ink);border-color:var(--green)}
+  .theme-toggle::before{content:"🌙 ";}
+  :root[data-theme="dark"] .theme-toggle::before{content:"☀️ ";}
 </style>
 </head>
 <body>
+<button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色／淺色模式">深色模式</button>
 <main>
   <span class="tag">VCStage 舞台</span>
-  <h1>這裡是你的<span>舞台</span></h1>
+  <h1>財固大戰<span>峻樹</span> 第 3 組</h1>
   <p class="lead">之後你會請 Coding Agent 把這一頁改成你自己的專案。下面的 notes 清單是範例：資料存在內建資料庫裡。</p>
 
   <div class="steps">
@@ -167,6 +180,25 @@
     if (await run("INSERT INTO notes (text) VALUES (?)", [text])) input.value = "";
     // 清單由下面的 db.watch 重畫
   });
+
+  const themeToggle = document.getElementById("themeToggle");
+  const prefersDark = window.matchMedia("(prefers-color-scheme:dark)").matches;
+  function applyTheme(theme){
+    if (theme) document.documentElement.dataset.theme = theme;
+    else delete document.documentElement.dataset.theme;
+    const dark = theme ? theme === "dark" : prefersDark;
+    themeToggle.textContent = dark ? "淺色模式" : "深色模式";
+    themeToggle.title = dark ? "切換成淺色模式" : "切換成深色模式";
+  }
+  let theme = null;
+  applyTheme(theme);
+  themeToggle.onclick = () => {
+    const dark = document.documentElement.dataset.theme
+      ? document.documentElement.dataset.theme === "dark"
+      : prefersDark;
+    theme = dark ? "light" : "dark";
+    applyTheme(theme);
+  };
 
   showNotes();
   db.watch(showNotes);   // 資料一改（這一頁、uv run db、Remote Agent 或 Coding Agent），就重畫清單。輸入框不受影響。
